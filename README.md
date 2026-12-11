@@ -12,11 +12,11 @@ My portfolio demonstrates practical SOC investigation skills through authorized 
 
 | Investigation | Key skills | Status |
 |---|---|---|
-| [The Greenholt Phish](phishing-analysis/greenholt-phish/README.md) | Email headers, SPF, file signatures, hashing, threat intelligence | Completed |
+| [The Greenholt Phish](phishing-analysis/the-greenholt-phish/README.md) | Email headers, SPF, file signatures, hashing, threat intelligence | Completed |
 | [Snapped Phish-ing Line](phishing-analysis/snapped-phishing-line/README.md) | HTML and PHP analysis, phishing infrastructure, credential exposure | Completed |
 | [Wireshark: Traffic Analysis](network-traffic-analysis/wireshark-traffic-analysis/README.md) | PCAP inspection, display filters, TCP/IP, suspicious traffic | Completed |
 | [Data Exfiltration Detection](network-security-monitoring/data-exfiltration-detection/README.md) | Splunk SPL, DNS tunneling, FTP, HTTP and ICMP analysis | Completed |
-| [Man-in-the-Middle Detection](network-security-monitoring/) | ARP and DNS spoofing, TLS and HTTP analysis, credential exposure | Completed |
+| [Man-in-the-Middle Detection](network-security-monitoring/man-in-the-middle-detection/README.md) | ARP and DNS spoofing, TLS and HTTP analysis, credential exposure | Completed |
 | [Snort – Network Intrusion Detection and Rule Development](network-security-monitoring/snort/README.md) | IDS monitoring, PCAPs, custom signatures, alert validation | Completed |
 | [Detecting Web Attacks](web-security-monitoring/detecting-web-attacks/README.md) | Directory fuzzing, brute force, SQL injection, URL decoding | Completed |
 | [Detecting Web Shells](web-security-monitoring/detecting-web-shells/README.md) | Apache logs, PHP uploads, command execution indicators | Completed |
@@ -26,10 +26,10 @@ My portfolio demonstrates practical SOC investigation skills through authorized 
 
 | Investigation | Key skills | Status |
 |---|---|---|
-| [Windows Logging for SOC](windows_security_monitoring/) | EVTX, Sysmon, authentication, account changes, PowerShell | Completed |
-| [Windows Threat Detection 1](windows_security_monitoring/) | RDP brute force, phishing attachments, USB and registry artifacts | Completed |
-| [Windows Threat Detection 2](windows_security_monitoring/) | Security software discovery, data staging, DNS, Certutil abuse | Completed |
-| [Windows Threat Detection 3](windows_security_monitoring/) | Suspected C2, process ancestry, services, scheduled tasks, Run keys | Completed |
+| [Windows Logging for SOC](windows_security_monitoring/windows_logging_for_soc/README.md) | EVTX, Sysmon, authentication, account changes, PowerShell | Completed |
+| [Windows Threat Detection 1](windows_security_monitoring/windows-threat-detection-1/README.md) | RDP brute force, phishing attachments, USB and registry artifacts | Completed |
+| [Windows Threat Detection 2](windows_security_monitoring/windows-threat-detection-2/README.md) | Security software discovery, data staging, DNS, Certutil abuse | Completed |
+| [Windows Threat Detection 3](windows_security_monitoring/windows-threat-detection-3/README.md) | Suspected C2, process ancestry, services, scheduled tasks, Run keys | Completed |
 
 ## Linux Security Monitoring
 
