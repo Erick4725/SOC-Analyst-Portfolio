@@ -2,117 +2,107 @@
 
 ## About Me
 
-I am a cybersecurity-focused professional with CompTIA Security+ and Network+ certifications, a cybersecurity minor, and real-life security operations and IT administration work-experience.
+I am a cybersecurity-focused professional with a B.S. in Computer Science, a minor in Cybersecurity, CompTIA Security+ and Network+ certifications, and professional experience in security operations and IT administration.
 
-I am building hands-on experience in security operations, threat detection, alert triage, and incident response through authorized cybersecurity labs. My goal is to obtain a SOC Analyst or Security Analyst position.
+My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
 
-This portfolio showcases evidence-based investigations, network security monitoring, custom detection rule development, Windows digital forensics, Linux endpoint monitoring, static malware analysis, SIEM-based threat investigation, cyber threat intelligence, and actionable incident response recommendations.
-
-**Portfolio:** 18 completed portfolio write-ups, including four Windows Security Monitoring investigations, one dedicated DFIR investigation, one combined Linux Security Monitoring project, two Malware Concepts for SOC investigations, and one combined Threat Analysis Tools project covering three rooms.
+**Portfolio: 18 documented projects covering 23 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
 
 ## Security Investigations and Detection Engineering
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[The Greenholt Phish](phishing-analysis/greenholt-phish/README.md)|Email header analysis, SPF analysis, file signature verification, hashing, threat intelligence|Completed|
-|[Snapped Phish-ing Line](phishing-analysis/snapped-phishing-line/README.md)|HTML analysis, phishing infrastructure investigation, credential exposure assessment, static PHP analysis|Completed|
-|[Wireshark: Traffic Analysis](wireshark-traffic-analysis/README.md)|PCAP analysis, display filters, TCP/IP protocol inspection, suspicious traffic identification|Completed|
-|[Data Exfiltration Detection](data-exfiltration-detection/README.md)|Splunk SPL, Wireshark packet analysis, DNS tunneling detection, FTP/HTTP/ICMP payload analysis, cross-source evidence correlation|Completed|
-|[Man-in-the-Middle Detection](mitm-attack-detection/README.md)|ARP spoofing, DNS spoofing, TLS and HTTP analysis, plaintext credential exposure, cross-protocol evidence correlation|Completed|
-|[Snort – Network Intrusion Detection and Rule Development](snort/README.md)|Network IDS monitoring, offline PCAP analysis, custom Snort signatures, IP header and TCP flag detection, UDP same-IP detection, rule isolation and alert validation|Completed|
-|[Detecting Web Attacks](detecting-web-attacks/README.md)|Directory fuzzing, brute-force detection, SQL injection, CyberChef URL decoding, HTTP log and PCAP correlation|Completed|
-|[Detecting Web Shells](detecting-web-shells/README.md)|Apache access log analysis, suspicious PHP upload detection, command execution indicators, PHP source analysis|Completed|
-|[Detecting Web DDoS](detecting-web-ddos/README.md)|HTTP flood detection, Splunk SPL, source IP and User-Agent analysis, request-rate visualization, HTTP 503 impact assessment|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [The Greenholt Phish](phishing-analysis/greenholt-phish/README.md) | Email headers, SPF, file signatures, hashing, threat intelligence | Completed |
+| [Snapped Phish-ing Line](phishing-analysis/snapped-phishing-line/README.md) | HTML and PHP analysis, phishing infrastructure, credential exposure | Completed |
+| [Wireshark: Traffic Analysis](network-traffic-analysis/wireshark-traffic-analysis/README.md) | PCAP inspection, display filters, TCP/IP, suspicious traffic | Completed |
+| [Data Exfiltration Detection](network-security-monitoring/data-exfiltration-detection/README.md) | Splunk SPL, DNS tunneling, FTP, HTTP and ICMP analysis | Completed |
+| [Man-in-the-Middle Detection](network-security-monitoring/) | ARP and DNS spoofing, TLS and HTTP analysis, credential exposure | Completed |
+| [Snort – Network Intrusion Detection and Rule Development](network-security-monitoring/snort/README.md) | IDS monitoring, PCAPs, custom signatures, alert validation | Completed |
+| [Detecting Web Attacks](web-security-monitoring/detecting-web-attacks/README.md) | Directory fuzzing, brute force, SQL injection, URL decoding | Completed |
+| [Detecting Web Shells](web-security-monitoring/detecting-web-shells/README.md) | Apache logs, PHP uploads, command execution indicators | Completed |
+| [Detecting Web DDoS](web-security-monitoring/detecting-web-ddos/README.md) | HTTP floods, SPL, request rates, source IPs, availability impact | Completed |
 
 ## Windows Security Monitoring
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[Windows Logging for SOC](windows-security-monitoring/windows-logging-for-soc/README.md)|Windows Security logs, Sysmon, authentication and account changes, PowerShell history, process and network correlation|Completed|
-|[Windows Threat Detection 1](windows-security-monitoring/windows-threat-detection-1/README.md)|RDP brute-force investigation, phishing attachment and shortcut analysis, malicious USB activity, file provenance and registry artifacts|Completed|
-|[Windows Threat Detection 2](windows-security-monitoring/windows-threat-detection-2/README.md)|Security software discovery, local data staging, suspected exfiltration, DNS analysis, Certutil abuse and ingress tool transfer|Completed|
-|[Windows Threat Detection 3](windows-security-monitoring/windows-threat-detection-3/README.md)|Suspected C2 activity, process ancestry, Windows services, scheduled tasks, Startup folders, registry Run keys and post-reboot analysis|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Windows Logging for SOC](windows_security_monitoring/) | EVTX, Sysmon, authentication, account changes, PowerShell | Completed |
+| [Windows Threat Detection 1](windows_security_monitoring/) | RDP brute force, phishing attachments, USB and registry artifacts | Completed |
+| [Windows Threat Detection 2](windows_security_monitoring/) | Security software discovery, data staging, DNS, Certutil abuse | Completed |
+| [Windows Threat Detection 3](windows_security_monitoring/) | Suspected C2, process ancestry, services, scheduled tasks, Run keys | Completed |
 
 ## Linux Security Monitoring
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[Linux Security Monitoring](linux-security-monitoring/README.md)|Linux authentication and audit logs, SSH attack detection, command injection, process ancestry, system and network discovery, suspicious payload execution, systemd and account persistence|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Linux Security Monitoring – Combined Write-Up](linux-security-monitoring/README.md) | Authentication and audit logs, SSH attacks, command injection, process ancestry, discovery, systemd and account persistence | Completed |
+
+Rooms covered: Linux Logging for SOC; Linux Threat Detection 1, 2 and 3.
 
 ## Malware Concepts for SOC
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[Shadow Trace](malware-concepts-for-soc/shadow-trace/README.md)|PEStudio, PE metadata, SHA-256 hashing, imported DLL and embedded string analysis, suspicious browser downloads, JavaScript URL deobfuscation, IOC extraction|Completed|
-|[Investigating with Splunk](malware-concepts-for-soc/investigating-with-splunk/README.md)|Splunk SPL, backdoor account creation detection, Sysmon registry correlation, WMI execution indicators, PowerShell log analysis, Base64 and UTF-16LE decoding|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Shadow Trace](malware-concepts-for-soc/shadow-trace/README.md) | PEStudio, PE metadata, SHA-256, DLL imports, strings, JavaScript deobfuscation, IOCs | Completed |
+| [Investigating with Splunk](malware-concepts-for-soc/investigating-with-splunk/README.md) | SPL, backdoor accounts, Sysmon registry events, WMI, PowerShell, Base64 and UTF-16LE | Completed |
 
 ## Threat Analysis Tools
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[Threat Analysis Tools – File and Hash Threat Intel, IP and Domain Threat Intel, and Invite Only](Threat-Analysis-Tools/README.md)|TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, VirusTotal, YARA match interpretation, sandbox process trees, DNS and IP enrichment, execution parents, dropped-file analysis, campaign intelligence and source corroboration|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Threat Analysis Tools – Combined Write-Up](threat-analysis-tools/README.md) | File and hash enrichment, YARA interpretation, sandbox process trees, DNS and IP intelligence, file relationships, campaign research and source validation | Completed |
+
+Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge); Invite Only.
 
 ## Digital Forensics and Incident Response (DFIR)
 
-|Investigation / Lab|Key Skills|Status|
-|-|-|-|
-|[The Clean Exit](the-clean-exit/README.md)|Insider threat investigation, KAPE artifact analysis, USB device identification, BAM execution artifacts, BITS transfer investigation, RDP history, ShellBags, network share artifacts and event log clearing detection|Completed|
+| Investigation | Key skills | Status |
+|---|---|---|
+| [The Clean Exit](windows_security_monitoring/the-clean-exit/README.md) | Insider threat investigation, KAPE artifacts, USB identification, BAM, BITS, RDP history, ShellBags, network shares, event log clearing | Completed |
 
 ## Certifications and Education
 
-* CompTIA Security+
-* CompTIA Network+
-* Google Cybersecurity Professional Certificate
-* Cybersecurity Minor
+- CompTIA Security+
+- CompTIA Network+
+- Google Cybersecurity Professional Certificate
+- B.S. in Computer Science, minor in Cybersecurity
 
 ### In Progress
 
-* CompTIA CySA+
-* TryHackMe SOC Level 1 learning path
+- CompTIA CySA+
+- TryHackMe SOC Level 1 learning path
 
 ## Technical Skills
 
-* **Security operations:** Splunk Enterprise, SPL searches and filtering, security alert triage, incident investigation, incident response methodology
-* **Phishing analysis:** Email headers, sender authentication, social engineering, HTML attachment analysis
-* **Static artifact analysis:** File type identification, MD5 and SHA-256 hashing, PHP source code analysis
-* **Threat intelligence:** VirusTotal, AbuseIPDB, ThreatBook, TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, IOC enrichment, file relationship analysis, YARA match interpretation, and published threat report corroboration
-* **Network traffic analysis:** Wireshark, PCAP analysis, display filters, TCP stream inspection, DNS, FTP, HTTP, and ICMP analysis
-* **MITM detection:** ARP gateway impersonation, forged DNS responses, suspected SSL stripping, plaintext credential exposure, cross-protocol evidence correlation
-* **Data exfiltration detection:** Anomalous DNS query identification, outbound traffic analysis, suspicious payload inspection, SIEM and packet evidence correlation
-* **Intrusion detection and detection engineering:** Snort NIDS, live traffic monitoring, offline PCAP inspection, custom signature development, IP identification fields, TCP flags, UDP same-IP matching, rule isolation and alert statistics interpretation
-* **Web attack detection:** Directory fuzzing, brute-force authentication, SQL injection, URL decoding, HTTP log and packet correlation
-* **Web shell detection:** Apache access logs, suspicious file uploads, PHP command execution indicators, host evidence correlation
-* **DoS/DDoS detection:** HTTP flood analysis, Splunk aggregation and timecharts, source IP and User-Agent analysis, service availability assessment
-* **Windows endpoint monitoring:** Windows Event Viewer, archived EVTX logs, Sysmon, Security auditing, event filtering, process ancestry and event correlation
-* **Windows threat investigation:** RDP authentication analysis, account changes, suspicious attachments, USB artifacts, PowerShell history, security software discovery, data staging and suspected exfiltration
-* **Persistence and C2 detection:** Suspicious DNS queries, Windows service installation, scheduled tasks, Startup folders, registry Run keys and post-reboot execution analysis
-* **Digital forensics and incident response:** KAPE-collected artifacts, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal analysis, USB serial numbers and volume labels, BAM execution timestamps, RDP history, typed network paths, BITS transfer events and Windows event log clearing detection
-* **Linux endpoint monitoring:** Linux authentication logs, auditd, ausearch, grep, audit session and process correlation, sensitive file access auditing, SSH attack detection, suspicious command execution, systemd service creation, account changes and authorized\_keys activity
-* **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, static capability assessment, CyberChef decimal and Base64 decoding, UTF-16LE decoding, suspicious download and PowerShell analysis
-* **Systems and networking:** Windows and Linux fundamentals, TCP/IP networking
-* **Frameworks:** MITRE ATT\&CK
+- **SIEM and SOC operations:** Splunk Enterprise, SPL, alert triage, event correlation, incident investigation and response methodology.
+- **Phishing and static artifact analysis:** Email authentication, social engineering indicators, HTML and PHP inspection, file signatures, MD5 and SHA-256 hashing.
+- **Threat intelligence:** VirusTotal, AbuseIPDB, ThreatBook, TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, IOC enrichment, YARA findings and intelligence corroboration.
+- **Network security:** Wireshark, PCAPs, TCP streams, DNS, FTP, HTTP, ICMP, ARP spoofing, suspected SSL stripping, anomalous outbound traffic and exfiltration detection.
+- **Intrusion detection:** Snort, live and offline traffic inspection, custom signatures, IP header fields, TCP flags, UDP same-IP matching and rule validation.
+- **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, HTTP floods, URL decoding and service availability analysis.
+- **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history, process ancestry, account changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
+- **Linux endpoint security:** Authentication logs, auditd, ausearch, grep, session correlation, sensitive file access, SSH, systemd and authorized_keys activity.
+- **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts.
+- **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis.
+- **Systems and frameworks:** Windows, Linux, TCP/IP, MITRE ATT&CK.
 
 ## Investigation Methodology
 
-Depending on the project, investigations and detection labs document:
+Depending on the scenario, each report includes:
 
-1. Incident or lab overview and investigation objectives
-2. Tools, techniques, and supporting evidence
-3. Artifact analysis, forensic timeline reconstruction, threat intelligence enrichment, or detection rule development and validation
-4. Indicators of compromise (IOCs), where supported by evidence
-5. MITRE ATT\&CK mapping, where supported by evidence
-6. Findings, alert counts, severity and verdict where applicable, and investigation limitations
-7. Recommended containment, remediation, further investigation, or detection tuning, where applicable
-8. Lessons learned
+1. Investigation scope and objectives.
+2. Tools, evidence sources and analytical techniques.
+3. Artifact analysis, event correlation, timeline reconstruction or detection validation.
+4. Indicators of compromise and MITRE ATT&CK mappings when supported.
+5. Findings, verdicts, severity assessments and evidence limitations where applicable.
+6. Recommendations for containment, remediation, further investigation or detection tuning.
+7. Lessons learned.
 
 ## Contact
 
-* [LinkedIn](https://www.linkedin.com/in/erick-hambardzumyan-0a0495293/)
-* [TryHackMe](https://tryhackme.com/p/erick5315)
+- [LinkedIn](https://www.linkedin.com/in/erick-hambardzumyan-0a0495293/)
+- [TryHackMe](https://tryhackme.com/p/erick5315)
 
 ## Disclaimer
 
-All investigations and detection labs were conducted in authorized cybersecurity training environments for educational and professional development purposes. Reports distinguish confirmed findings and signature matches from confirmed malicious activity, potential impacts, and recommended actions. Sensitive credentials and challenge flags should be redacted before public publication, and malicious indicators are defanged where applicable.
-
-This portfolio demonstrates my analytical process and technical skills. It is not intended to provide challenge answer keys or flags.
-
+These projects were conducted in authorized cybersecurity training environments for educational and professional development purposes. They are not reports of live client incidents. Findings distinguish observed evidence from suspected activity and unverified impact. Sensitive credentials and challenge flags should be redacted before publication, and malicious indicators defanged where appropriate. This portfolio is intended to demonstrate analytical skills, not provide challenge answer keys.
