@@ -6,7 +6,7 @@ I am a cybersecurity-focused professional with a B.S. in Computer Science, a min
 
 My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
 
-**Portfolio: 20 documented projects covering 25 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
+**Portfolio: 21 documented projects covering 26 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
 
 ## Security Investigations and Detection Engineering
 
@@ -60,6 +60,7 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 |---|---|---|
 | [Alert Triage With Elastic](siem-triage-for-soc/alert-triage-with-elastic/README.md) | Elastic SIEM, Kibana Discover, KQL, ProxyLogon indicators, web shell activity, Windows Security and Sysmon correlation, account creation, privilege escalation and suspected data staging | Completed |
 | [ItsyBitsy – C2 Communication Investigation](siem-triage-for-soc/itsybitsy/README.md) | Elastic SIEM, KQL, HTTP connection logs, anomalous source IPs, BITSAdmin user-agent analysis, C2 indicators and artifact identification | Completed |
+| [Benign – Windows Endpoint Investigation with Splunk](siem-triage-for-soc/benign/README.md) | Splunk SPL, rare username analysis, Windows Event ID 4688, scheduled tasks, Certutil abuse, suspected C2 and payload investigation | Completed |
 
 ## Digital Forensics and Incident Response (DFIR)
 
