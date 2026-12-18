@@ -6,7 +6,7 @@ I am a cybersecurity-focused professional with a B.S. in Computer Science, a min
 
 My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
 
-**Portfolio: 18 documented projects covering 23 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
+**Portfolio: 19 documented projects covering 24 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
 
 ## Security Investigations and Detection Engineering
 
@@ -54,6 +54,12 @@ Rooms covered: Linux Logging for SOC; Linux Threat Detection 1, 2 and 3.
 
 Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge); Invite Only.
 
+## SIEM Triage for SOC
+
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Alert Triage With Elastic](siem-triage-for-soc/alert-triage-with-elastic/README.md) | Elastic SIEM, Kibana Discover, KQL, ProxyLogon indicators, web shell activity, Windows Security and Sysmon correlation, account creation, privilege escalation and suspected data staging | Completed |
+
 ## Digital Forensics and Incident Response (DFIR)
 
 | Investigation | Key skills | Status |
@@ -74,13 +80,13 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 
 ## Technical Skills
 
-- **SIEM and SOC operations:** Splunk Enterprise, SPL, alert triage, event correlation, incident investigation and response methodology.
+- **SIEM and SOC operations:** Splunk Enterprise, SPL, Elastic SIEM, Kibana Discover, KQL, alert triage, event correlation, incident investigation and response methodology.
 - **Phishing and static artifact analysis:** Email authentication, social engineering indicators, HTML and PHP inspection, file signatures, MD5 and SHA-256 hashing.
 - **Threat intelligence:** VirusTotal, AbuseIPDB, ThreatBook, TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, IOC enrichment, YARA findings and intelligence corroboration.
 - **Network security:** Wireshark, PCAPs, TCP streams, DNS, FTP, HTTP, ICMP, ARP spoofing, suspected SSL stripping, anomalous outbound traffic and exfiltration detection.
 - **Intrusion detection:** Snort, live and offline traffic inspection, custom signatures, IP header fields, TCP flags, UDP same-IP matching and rule validation.
-- **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, HTTP floods, URL decoding and service availability analysis.
-- **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history, process ancestry, account changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
+- **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, ProxyLogon exploitation indicators, HTTP floods, URL decoding and service availability analysis.
+- **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history, process ancestry, account changes, security group membership changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
 - **Linux endpoint security:** Authentication logs, auditd, ausearch, grep, session correlation, sensitive file access, SSH, systemd and authorized_keys activity.
 - **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts.
 - **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis.
