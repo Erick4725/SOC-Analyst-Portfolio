@@ -72,7 +72,7 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 
 | Investigation | Key skills | Status |
 |---|---|---|
-| [Tempest – Full Attack-Chain Incident Investigation](soc-level-1-capstone-challenges/tempest/README.md) | Sysmon, Brim, Wireshark, CyberChef, Timeline Explorer, malicious document analysis, HTTP C2, credential exposure, reverse SOCKS detection, suspected privilege escalation and persistence attempts | Completed |
+| [Tempest – Full Attack-Chain Incident Investigation](soc-level-1-capstone-challenges/Tempest/README.md) | Sysmon, Brim, Wireshark, CyberChef, Timeline Explorer, malicious document analysis, HTTP C2, credential exposure, reverse SOCKS detection, suspected privilege escalation and persistence attempts | Completed |
 
 ## Certifications and Education
 
