@@ -6,7 +6,7 @@ I am a cybersecurity-focused professional with a B.S. in Computer Science, a min
 
 My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
 
-**Portfolio: 23 documented projects covering 28 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
+**Portfolio: 24 documented projects covering 29 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
 
 ## Network and Web Security Investigations
 
@@ -74,6 +74,7 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 |---|---|---|
 | [Tempest – Full Attack-Chain Incident Investigation](soc-level-1-capstone-challenges/Tempest/README.md) | Sysmon, Brim, Wireshark, CyberChef, Timeline Explorer, malicious document analysis, HTTP C2, credential exposure, reverse SOCKS detection, suspected privilege escalation and persistence attempts | Completed |
 | [Boogeyman 1 – Phishing, Endpoint Compromise and Data Exfiltration](soc-level-1-capstone-challenges/Boogeyman-1/README.md) | Thunderbird, DKIM and LNK analysis, PowerShell JSON, jq, Seatbelt detection, Wireshark, HTTP C2, DNS exfiltration, CyberChef, Sticky Notes credential exposure and KeePass recovery | Completed |
+| [Boogeyman 2 – Malicious Document and Windows Memory Forensics](soc-level-1-capstone-challenges/Boogeyman-2/README.md) | Thunderbird, MD5, olevba, VBA macro analysis, Volatility 3, process ancestry, loaded executable paths, memory network objects, C2 indicators and scheduled-task persistence | Completed |
 
 ## Certifications and Education
 
@@ -97,8 +98,8 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 - **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, ProxyLogon exploitation indicators, HTTP floods, URL decoding and service availability analysis.
 - **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history and script-block logs, process ancestry, account changes, security group membership changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
 - **Linux endpoint security:** Authentication logs, auditd, ausearch, grep, jq, session correlation, sensitive file access, SSH, systemd and authorized_keys activity.
-- **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts, SQLite application artifacts and KeePass database analysis.
-- **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis, multi-stage payload and C2 decoding.
+- **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts, SQLite application artifacts, KeePass database analysis, Volatility 3 memory forensics, process trees, loaded modules, network objects and memory-string extraction.
+- **Malware analysis:** PEStudio, PE metadata, imported libraries, oletools/olevba, VBA macro analysis, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis, multi-stage payload and C2 decoding.
 - **Systems and frameworks:** Windows, Linux, TCP/IP, MITRE ATT&CK.
 
 ## Investigation Methodology
