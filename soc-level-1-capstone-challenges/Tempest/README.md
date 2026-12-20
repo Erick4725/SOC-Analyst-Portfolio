@@ -1,122 +1,148 @@
-# Erick Hambardzumyan | SOC Analyst Portfolio
+# Tempest – Full Attack-Chain Incident Investigation
 
-## About Me
+**Analyst:** Erick Hambardzumyan  
+**Platform:** TryHackMe – SOC Level 1 Capstone Challenges  
+**Status:** Completed  
+**Incident date:** June 20, 2022  
+**Classification:** Simulated Windows endpoint compromise | Critical severity (analyst assessment)
 
-I am a cybersecurity-focused professional with a B.S. in Computer Science, a minor in Cybersecurity, CompTIA Security+ and Network+ certifications, and professional experience in security operations and IT administration.
+## Executive summary
 
-My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
+Investigated a simulated multi-stage Windows compromise using endpoint logs, packet captures, decoded payloads and hash-based threat intelligence. Evidence connects suspicious document execution, payload delivery, HTTP command and control, credential exposure, reverse proxy activity, privilege escalation, local account manipulation and attempted service persistence. The scenario demonstrates how separate network and endpoint artifacts can be correlated into a coherent incident narrative.
 
-**Portfolio: 22 documented projects covering 27 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
+## Evidence and tools
 
-## Network and Web Security Investigations
+| Source / tool | Purpose |
+|---|---|
+| Sysmon EVTX / Event Viewer | Process creation, command lines and endpoint context |
+| Timeline Explorer / sysmon.csv | Search and correlate process and network artifacts |
+| Brim / capture.pcapng | HTTP metadata, destinations and encoded traffic |
+| Wireshark | Packet-level validation and destination ports |
+| CyberChef | Base64 decoding of captured artifacts |
+| VirusTotal | SHA-256 enrichment and tool identification |
 
-| Investigation | Key skills | Status |
+## Investigation findings
+
+### 1. Initial access and execution
+
+Sysmon Event ID 1 records WINWORD.EXE opening `free_magicules.doc` from the Downloads directory of `TEMPEST\benimaru` at 17:13:12 on June 20, 2022. Brim shows HTTP retrieval of the document and subsequent HTML and archive requests. This supports a malicious-document delivery chain; the exact exploit is not established by these screenshots.
+
+![malicious document details](screenshots/01-malicious-document-details.webp)
+
+![malicious payload traffic](screenshots/04-malicious-payload-traffic.webp)
+
+### 2. Payload delivery and suspected startup persistence
+
+CyberChef decoded a Base64 PowerShell script designed to download `update.zip` into the user Startup folder, extract its contents and remove the archive. Separate Sysmon command-line telemetry shows hidden PowerShell invoking Certutil to retrieve `first.exe` into Public Downloads and then invoke it. HTTP requests corroborate the download activity. These are distinct observed behaviors; the screenshot does not independently establish the archive contents or successful startup execution.
+
+![payload decoding](screenshots/02-payload-decoding.webp)
+
+![PowerShell and Certutil payload download and execution command](screenshots/03-payload-download-and-execution.webp)
+
+### 3. Command and control
+
+Brim reveals recurring HTTP GET traffic from 192.168.254.107 to `resolvecyber[.]xyz` with a Nim httpclient user agent and encoded query data. Decoding the captured traffic exposes command output, including local Administrators enumeration. This correlates network telemetry with attacker activity rather than relying on domain reputation alone.
+
+![c2 command and control](screenshots/05-c2-command-and-control.webp)
+
+![c2 payload decoding](screenshots/06-c2-payload-decoding.webp)
+
+### 4. Internal reconnaissance and credential exposure
+
+Decoded traffic reveals access to `automation.ps1` on the user desktop, which contains a plaintext password. The password and its encoded source are withheld from the published evidence. Password values in the account-command screenshot are also redacted. Sysmon shows `ch.exe` used as a reverse SOCKS proxy; VirusTotal hash enrichment associates the binary with Chisel. This is a dual-use tunneling tool, and the incident context supports malicious use.
+
+![internal reconnaissance](screenshots/07-internal-reconnaissance.webp)
+
+![reverse socks proxy](screenshots/08-reverse-socks-proxy.webp)
+
+![proxy tool identification](screenshots/09-proxy-tool-identification.webp)
+
+### 5. Privilege escalation and secondary C2
+
+Sysmon records `spf.exe` invoking `C:\ProgramData\final.exe`. Hash enrichment identifies PrintSpoofer64.exe, with 54 of 65 vendors flagging the sample at the time of the screenshot. The tool is associated with abuse of SeImpersonatePrivilege. Wireshark corroborates a transition from HTTP port 80 to 8080 at the C2 destination. The process chain and tool identification support suspected privilege escalation; the supplied screenshots do not independently demonstrate the resulting SYSTEM token. A port change alone does not establish elevated privileges.
+
+![privilege escalation binary](screenshots/10-privilege-escalation-binary.webp)
+
+![privilege escalation tool](screenshots/11-privilege-escalation-tool.webp)
+
+![Secondary HTTP C2 connection on TCP 8080](screenshots/12-secondary-c2-connection.webp)
+
+### 6. Account manipulation and attempted service persistence
+
+Process telemetry records suspicious local account commands associated with `shion` and `shuna`, including account creation attempts and a command consistent with a password change. Process creation records show invocation, not command success; the absence of the add option does not prove failure. A separate group modification command targets `shion`, and decoded enumeration output confirms its membership in the local Administrators group. A service creation command references `TempestUpdate`, configured for automatic startup with `final.exe` as its binary. A later service query references `TempestUpdate2`; successful installation of either service should be confirmed with service and registry events. Security Event IDs 4720 and 4732 are relevant corroboration sources, but their actual records are not included in the screenshots.
+
+![malicious account creation](screenshots/13-malicious-account-creation.webp)
+
+![administrator group modification](screenshots/14-administrator-group-modification.webp)
+
+![administrative persistence](screenshots/15-administrative-persistence.webp)
+
+## Timeline (observed HTTP and endpoint events)
+
+| Time (as displayed, June 20) | Evidence |
+|---|---|
+| 17:12:56 | Document HTTP request |
+| 17:13:12 | Word process creation |
+| 17:13:31–17:13:37 | HTML and update.zip requests |
+| 17:15:11–17:15:13 | first.exe requests |
+| 17:17:36 | ch.exe request |
+| 17:20:10 | spf.exe request |
+| 17:21:06 | final.exe request |
+| 17:27:48 | HTTP C2 on port 8080 |
+
+Timestamps are transcribed from displayed logs; time-zone normalization was not independently verified.
+
+## Indicators of compromise
+
+| Type | Indicator | Context |
 |---|---|---|
-| [The Greenholt Phish](phishing-analysis/the-greenholt-phish/README.md) | Email headers, SPF, file signatures, hashing, threat intelligence | Completed |
-| [Snapped Phish-ing Line](phishing-analysis/snapped-phishing-line/README.md) | HTML and PHP analysis, phishing infrastructure, credential exposure | Completed |
-| [Wireshark: Traffic Analysis](network-traffic-analysis/wireshark-traffic-analysis/README.md) | PCAP inspection, display filters, TCP/IP, suspicious traffic | Completed |
-| [Data Exfiltration Detection](network-security-monitoring/data-exfiltration-detection/README.md) | Splunk SPL, DNS tunneling, FTP, HTTP and ICMP analysis | Completed |
-| [Man-in-the-Middle Detection](network-security-monitoring/man-in-the-middle-detection/README.md) | ARP and DNS spoofing, TLS and HTTP analysis, credential exposure | Completed |
-| [Snort – Network Intrusion Detection and Rule Development](network-security-monitoring/snort/README.md) | IDS monitoring, PCAPs, custom signatures, alert validation | Completed |
-| [Detecting Web Attacks](web-security-monitoring/detecting-web-attacks/README.md) | Directory fuzzing, brute force, SQL injection, URL decoding | Completed |
-| [Detecting Web Shells](web-security-monitoring/detecting-web-shells/README.md) | Apache logs, PHP uploads, command execution indicators | Completed |
-| [Detecting Web DDoS](web-security-monitoring/detecting-web-ddos/README.md) | HTTP floods, SPL, request rates, source IPs, availability impact | Completed |
+| Host | TEMPEST / 192.168.254.107 | Affected endpoint |
+| Domain | phishteam[.]xyz | Document and payload delivery |
+| IP | 167.71.199[.]191 | Delivery and proxy destination |
+| Domain | resolvecyber[.]xyz | HTTP C2 |
+| IP | 167.71.222[.]162 | C2 destination, TCP 80 and 8080 |
+| Files | free_magicules.doc, update.zip, first.exe, ch.exe, spf.exe, final.exe | Investigation artifacts |
+| SHA-256 | `8a99353662ccae117d2bb22efd8c43d7169060450be413af763e8ad7522d2451` | Chisel-associated binary |
+| SHA-256 | `8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d` | PrintSpoofer-associated binary |
+| Accounts | shion, shuna | Suspicious local account activity |
+| Service | TempestUpdate | Automatic service creation attempt |
 
-## Windows Security Monitoring
+## MITRE ATT&CK mapping
 
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Windows Logging for SOC](windows_security_monitoring/windows_logging_for_soc/README.md) | EVTX, Sysmon, authentication, account changes, PowerShell | Completed |
-| [Windows Threat Detection 1](windows_security_monitoring/windows-threat-detection-1/README.md) | RDP brute force, phishing attachments, USB and registry artifacts | Completed |
-| [Windows Threat Detection 2](windows_security_monitoring/windows-threat-detection-2/README.md) | Security software discovery, data staging, DNS, Certutil abuse | Completed |
-| [Windows Threat Detection 3](windows_security_monitoring/windows-threat-detection-3/README.md) | Suspected C2, process ancestry, services, scheduled tasks, Run keys | Completed |
+| Technique | Evidence |
+|---|---|
+| T1204.002 – Malicious File | Suspicious Word document execution |
+| T1059.001 – PowerShell | Decoded script and process telemetry |
+| T1105 – Ingress Tool Transfer | HTTP downloads and Certutil activity |
+| T1547.001 – Registry Run Keys / Startup Folder | Startup folder targeted by decoded script |
+| T1071.001 – Web Protocols | HTTP C2 |
+| T1132.001 – Standard Encoding | Base64-encoded traffic |
+| T1069.001 – Local Groups | Administrators enumeration |
+| T1552.001 – Credentials in Files | Plaintext credential in automation script |
+| T1090 – Proxy | Reverse SOCKS activity |
+| T1134.001 – Token Impersonation/Theft | PrintSpoofer identification and suspected token abuse |
+| T1136.001 – Local Account | Account creation attempts; group membership corroborates shion account existence |
+| T1098.007 – Additional Local or Domain Groups | Administrators membership modification |
+| T1543.003 – Windows Service | Automatic service creation attempt |
 
-## Linux Security Monitoring
+## Detection and response recommendations
 
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Linux Security Monitoring – Combined Write-Up](linux-security-monitoring/README.md) | Authentication and audit logs, SSH attacks, command injection, process ancestry, discovery, systemd and account persistence | Completed |
+- Isolate the affected endpoint and preserve EVTX, packet captures and relevant disk/memory artifacts.
+- Hunt for Office-associated suspicious process chains, encoded PowerShell, Certutil downloads and unexpected Startup folder writes.
+- Correlate Sysmon process creation (1), network connections (3), file creation (11) and DNS queries (22) where collected.
+- Monitor Security events 4720 and 4732 for unexpected accounts and privileged group membership; review System 7045 and Security 4697 for service installation.
+- Block verified malicious infrastructure, hunt for related hashes and investigate unusual outbound HTTP and proxy activity.
+- Rotate exposed credentials, investigate account changes, remove unauthorized services and accounts after evidence preservation, and validate recovery or rebuild from trusted media.
 
-Rooms covered: Linux Logging for SOC; Linux Threat Detection 1, 2 and 3.
+## Conclusion and limitations
 
-## Malware Concepts for SOC
+The lab supports a critical simulated endpoint compromise involving multiple attack stages. Privilege escalation is strongly suspected, but the resulting access token is not independently verified in the published screenshots. The evidence demonstrates cross-source correlation, payload decoding, IOC enrichment and persistence investigation. It does not independently establish data exfiltration, the precise initial exploit, or successful installation of the final service. Recommendations are proposed, not actions performed on a live endpoint.
 
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Shadow Trace](malware-concepts-for-soc/shadow-trace/README.md) | PEStudio, PE metadata, SHA-256, DLL imports, strings, JavaScript deobfuscation, IOCs | Completed |
-| [Investigating with Splunk](malware-concepts-for-soc/investigating-with-splunk/README.md) | SPL, backdoor accounts, Sysmon registry events, WMI, PowerShell, Base64 and UTF-16LE | Completed |
+## Lessons learned
 
-## Threat Analysis Tools
+- Correlate process telemetry and packet evidence to establish context and sequence.
+- Treat reputation results as enrichment rather than standalone proof of malicious intent.
+- Distinguish attempted commands from confirmed changes in system state.
+- Protect credentials when publishing forensic evidence.
 
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Threat Analysis Tools – Combined Write-Up](threat-analysis-tools/README.md) | File and hash enrichment, YARA interpretation, sandbox process trees, DNS and IP intelligence, file relationships, campaign research and source validation | Completed |
-
-Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge); Invite Only.
-
-## SIEM Triage for SOC
-
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Alert Triage With Elastic](siem-triage-for-soc/alert-triage-with-elastic/README.md) | Elastic SIEM, Kibana Discover, KQL, ProxyLogon indicators, web shell activity, Windows Security and Sysmon correlation, account creation, privilege escalation and suspected data staging | Completed |
-| [ItsyBitsy – C2 Communication Investigation](siem-triage-for-soc/itsybitsy/README.md) | Elastic SIEM, KQL, HTTP connection logs, anomalous source IPs, BITSAdmin user-agent analysis, C2 indicators and artifact identification | Completed |
-| [Benign – Windows Endpoint Investigation with Splunk](siem-triage-for-soc/benign/README.md) | Splunk SPL, rare username analysis, Windows Event ID 4688, scheduled tasks, Certutil abuse, suspected C2 and payload investigation | Completed |
-
-## Digital Forensics and Incident Response (DFIR)
-
-| Investigation | Key skills | Status |
-|---|---|---|
-| [The Clean Exit](windows_security_monitoring/the-clean-exit/README.md) | Insider threat investigation, KAPE artifacts, USB identification, BAM, BITS, RDP history, ShellBags, network shares, firewall log deletion | Completed |
-
-## SOC Level 1 Capstone Challenges
-
-| Investigation | Key skills | Status |
-|---|---|---|
-| [Tempest – Full Attack-Chain Incident Investigation](soc-level-1-capstone-challenges/Tempest/README.md) | Sysmon, Brim, Wireshark, CyberChef, Timeline Explorer, malicious document analysis, HTTP C2, credential exposure, reverse SOCKS detection, suspected privilege escalation and persistence attempts | Completed |
-
-## Certifications and Education
-
-- CompTIA Security+
-- CompTIA Network+
-- Google Cybersecurity Professional Certificate
-- B.S. in Computer Science, minor in Cybersecurity
-
-### In Progress
-
-- CompTIA CySA+
-- TryHackMe SOC Level 1 learning path
-
-## Technical Skills
-
-- **SIEM and SOC operations:** Splunk Enterprise, SPL, Elastic SIEM, Kibana Discover, KQL, alert triage, event correlation, incident investigation and response methodology.
-- **Phishing and static artifact analysis:** Email authentication, social engineering indicators, HTML and PHP inspection, file signatures, MD5 and SHA-256 hashing.
-- **Threat intelligence:** VirusTotal, AbuseIPDB, ThreatBook, TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, IOC enrichment, YARA findings and intelligence corroboration.
-- **Network security:** Wireshark, Brim, PCAPs, TCP streams, DNS, FTP, HTTP, ICMP, ARP spoofing, suspected SSL stripping, anomalous outbound traffic, HTTP-based C2 investigation and exfiltration detection.
-- **Intrusion detection:** Snort, live and offline traffic inspection, custom signatures, IP header fields, TCP flags, UDP same-IP matching and rule validation.
-- **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, ProxyLogon exploitation indicators, HTTP floods, URL decoding and service availability analysis.
-- **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history, process ancestry, account changes, security group membership changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
-- **Linux endpoint security:** Authentication logs, auditd, ausearch, grep, session correlation, sensitive file access, SSH, systemd and authorized_keys activity.
-- **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts.
-- **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis, multi-stage payload and C2 decoding.
-- **Systems and frameworks:** Windows, Linux, TCP/IP, MITRE ATT&CK.
-
-## Investigation Methodology
-
-Depending on the scenario, each report includes:
-
-1. Investigation scope and objectives.
-2. Tools, evidence sources and analytical techniques.
-3. Artifact analysis, event correlation, timeline reconstruction or detection validation.
-4. Indicators of compromise and MITRE ATT&CK mappings when supported.
-5. Findings, verdicts, severity assessments and evidence limitations where applicable.
-6. Recommendations for containment, remediation, further investigation or detection tuning.
-7. Lessons learned.
-
-## Contact
-
-- [LinkedIn](https://www.linkedin.com/in/erick-hambardzumyan-0a0495293/)
-- [TryHackMe](https://tryhackme.com/p/erick5315)
-
-## Disclaimer
-
-These projects were conducted in authorized cybersecurity training environments for educational and professional development purposes. They are not reports of live client incidents. Findings distinguish observed evidence from suspected activity and unverified impact. Sensitive credentials and challenge flags should be redacted before publication, and malicious indicators defanged where appropriate. This portfolio is intended to demonstrate analytical skills, not provide challenge answer keys.
+*Authorized training exercise only. Screenshots are lab evidence; credential-bearing regions are redacted. Indicators are provided for defensive analysis.*
