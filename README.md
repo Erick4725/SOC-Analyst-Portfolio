@@ -6,9 +6,9 @@ I am a cybersecurity-focused professional with a B.S. in Computer Science, a min
 
 My portfolio demonstrates practical SOC investigation skills through authorized training environments, with an emphasis on evidence-based analysis, alert triage, threat detection, and incident response. I am seeking a SOC Analyst or Security Analyst position.
 
-**Portfolio: 21 documented projects covering 26 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
+**Portfolio: 22 documented projects covering 27 hands-on cybersecurity labs.** Combined projects include four Linux Security Monitoring rooms and three Threat Analysis Tools rooms.
 
-## Security Investigations and Detection Engineering
+## Network and Web Security Investigations
 
 | Investigation | Key skills | Status |
 |---|---|---|
@@ -66,7 +66,13 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 
 | Investigation | Key skills | Status |
 |---|---|---|
-| [The Clean Exit](windows_security_monitoring/the-clean-exit/README.md) | Insider threat investigation, KAPE artifacts, USB identification, BAM, BITS, RDP history, ShellBags, network shares, event log clearing | Completed |
+| [The Clean Exit](windows_security_monitoring/the-clean-exit/README.md) | Insider threat investigation, KAPE artifacts, USB identification, BAM, BITS, RDP history, ShellBags, network shares, firewall log deletion | Completed |
+
+## SOC Level 1 Capstone Challenges
+
+| Investigation | Key skills | Status |
+|---|---|---|
+| [Tempest – Full Attack-Chain Incident Investigation](soc-level-1-capstone-challenges/tempest/README.md) | Sysmon, Brim, Wireshark, CyberChef, Timeline Explorer, malicious document analysis, HTTP C2, credential exposure, reverse SOCKS detection, suspected privilege escalation and persistence attempts | Completed |
 
 ## Certifications and Education
 
@@ -85,13 +91,13 @@ Rooms covered: File and Hash Threat Intel; IP and Domain Threat Intel (Challenge
 - **SIEM and SOC operations:** Splunk Enterprise, SPL, Elastic SIEM, Kibana Discover, KQL, alert triage, event correlation, incident investigation and response methodology.
 - **Phishing and static artifact analysis:** Email authentication, social engineering indicators, HTML and PHP inspection, file signatures, MD5 and SHA-256 hashing.
 - **Threat intelligence:** VirusTotal, AbuseIPDB, ThreatBook, TryDetectThis, Hybrid Analysis, Censys, NsLookup.io, IOC enrichment, YARA findings and intelligence corroboration.
-- **Network security:** Wireshark, PCAPs, TCP streams, DNS, FTP, HTTP, ICMP, ARP spoofing, suspected SSL stripping, anomalous outbound traffic, C2 web-service investigation and exfiltration detection.
+- **Network security:** Wireshark, Brim, PCAPs, TCP streams, DNS, FTP, HTTP, ICMP, ARP spoofing, suspected SSL stripping, anomalous outbound traffic, HTTP-based C2 investigation and exfiltration detection.
 - **Intrusion detection:** Snort, live and offline traffic inspection, custom signatures, IP header fields, TCP flags, UDP same-IP matching and rule validation.
 - **Web security monitoring:** Apache logs, directory fuzzing, brute-force attacks, SQL injection, web shells, ProxyLogon exploitation indicators, HTTP floods, URL decoding and service availability analysis.
 - **Windows endpoint security:** Event Viewer, EVTX, Sysmon, Security auditing, RDP, PowerShell history, process ancestry, account changes, security group membership changes, suspicious DNS activity, services, scheduled tasks and registry persistence.
 - **Linux endpoint security:** Authentication logs, auditd, ausearch, grep, session correlation, sensitive file access, SSH, systemd and authorized_keys activity.
 - **Digital forensics:** KAPE collections, Registry Explorer, ShellBags Explorer, MFTECmd, Timeline Explorer, NTFS USN Journal, BAM, BITS, USB and RDP artifacts.
-- **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis.
+- **Malware analysis:** PEStudio, PE metadata, imported libraries, embedded strings, CyberChef, decimal and Base64 decoding, UTF-16LE and suspicious script analysis, multi-stage payload and C2 decoding.
 - **Systems and frameworks:** Windows, Linux, TCP/IP, MITRE ATT&CK.
 
 ## Investigation Methodology
